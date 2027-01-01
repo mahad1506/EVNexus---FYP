@@ -3,14 +3,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import {
   ArrowRight,
-  BadgeDollarSign,
   Bot,
   Car,
   MapPin,
   Scale,
   Sparkle,
   Star,
-  TrendingUp,
 } from "lucide-react";
 import heroImage from "@/assets/hero-ev.jpg";
 import { vehicles } from "@/data/vehicles";
@@ -42,16 +40,16 @@ const features = [
     to: "/map",
   },
   {
-    icon: TrendingUp,
-    title: "Resale estimator",
-    body: "Project depreciation from model, age, mileage and condition in seconds.",
-    to: "/tools",
+    icon: Sparkle,
+    title: "AI recommendations",
+    body: "Answer five quick questions and get up to three vehicles that fit your budget and daily drive.",
+    to: "/recommend",
   },
   {
-    icon: BadgeDollarSign,
-    title: "Finance suite",
-    body: "Import duty modelling plus installment plans across three financing profiles.",
-    to: "/tools",
+    icon: Car,
+    title: "Vehicle catalogue",
+    body: "Browse the EV and PHEV models on sale, with specifications, prices and range.",
+    to: "/catalogue",
   },
   {
     icon: Bot,
@@ -116,7 +114,7 @@ function HomePage() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 max-w-xl text-base text-white/85 sm:text-lg"
           >
-            Compare every model, map your charging, forecast resale value and build a financing plan — all in one
+            Compare every model, map your charging, get AI recommendations and read owner reviews, all in one
             place, built for buyers who want the numbers, not the hype.
           </motion.p>
 
@@ -143,7 +141,7 @@ function HomePage() {
             {[
               { value: "40+", label: "EV models" },
               { value: "1.2k", label: "Charge points" },
-              { value: "9", label: "Planning tools" },
+              { value: "3", label: "Top matches" },
               { value: "4.7★", label: "Owner rating" },
             ].map((s) => (
               <div key={s.label} className="glass-dark rounded-2xl px-4 py-4 text-center">
@@ -222,17 +220,17 @@ function HomePage() {
                 Ready to find your electric match?
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-white/80">
-                Start with the catalogue, or let the AI assistant narrow it down from your budget and daily drive.
+                Start with the catalogue, or let AI recommendations narrow it down from your budget and daily drive.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link to="/catalogue" className={btnSecondary}>
                   Explore the catalogue
                 </Link>
                 <Link
-                  to="/tools"
+                  to="/recommend"
                   className="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
-                  Run the finance tools
+                  Get recommendations
                 </Link>
               </div>
             </div>

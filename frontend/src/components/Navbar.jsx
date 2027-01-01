@@ -10,10 +10,9 @@ const links = [
   { to: "/compare", label: "Compare" },
   { to: "/recommend", label: "Recommend" },
   { to: "/map", label: "Charging & Dealers" },
-  { to: "/tools", label: "Finance Tools" },
   { to: "/reviews", label: "Reviews" },
   { to: "/assistant", label: "AI Assistant" },
-  { to: "/about", label: "About & Contact" },
+  { to: "/about", label: "About" },
 ];
 
 export default function Navbar() {

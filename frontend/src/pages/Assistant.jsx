@@ -5,16 +5,16 @@ import { notConnected, placeholderSubmit } from "@/lib/placeholder";
 
 
 const suggestions = [
-  "Which EV suits a 60 km daily commute on a $45k budget?",
+  "Which EV suits a 60 km daily commute in Lahore?",
   "How fast does a 250 kW charger fill an 80 kWh battery?",
   "What affects EV battery degradation the most?",
-  "Should I lease or finance my first EV?",
+  "Is a PHEV better than an EV if I cannot charge at home?",
 ];
 
 const greeting = {
   role: "assistant",
   content:
-    "Hi, I'm Nexi, your EVNexus assistant. Ask me about range, charging, running costs, incentives or financing, and I'll give you the practical numbers.",
+    "Hi, I'm Nexi, your EVNexus assistant. Ask me about range, charging, models and owning an EV or PHEV in Pakistan.",
 };
 
 // Example conversation shown in the prototype. Nothing is sent to an AI service.

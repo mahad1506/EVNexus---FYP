@@ -4,7 +4,7 @@ import { Zap } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="mt-10 bg-background-accent text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-foreground">
@@ -13,7 +13,7 @@ export default function Footer() {
             <span className="text-lg font-extrabold">EVNexus</span>
           </div>
           <p className="mt-3 max-w-xs text-sm text-white/70">
-            The complete electric vehicle platform — research, compare, finance and charge with confidence.
+            The complete electric vehicle platform — find, compare and charge with confidence in Pakistan.
           </p>
         </div>
 
@@ -27,18 +27,9 @@ export default function Footer() {
           ]}
         />
         <FooterCol
-          title="Tools"
-          items={[
-            { to: "/tools", label: "Import cost calculator" },
-            { to: "/tools", label: "Installment plans" },
-            { to: "/tools", label: "Resale estimator" },
-          ]}
-        />
-        <FooterCol
           title="Company"
           items={[
             { to: "/about", label: "About us" },
-            { to: "/about", label: "Contact" },
             { to: "/reviews", label: "Community reviews" },
             { to: "/assistant", label: "AI assistant" },
           ]}

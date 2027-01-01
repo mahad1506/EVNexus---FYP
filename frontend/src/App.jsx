@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
-import AboutContactPage from './pages/AboutContact.jsx'
+import AboutPage from './pages/About.jsx'
 import AssistantPage from './pages/Assistant.jsx'
 import CataloguePage from './pages/Catalouge.jsx'
 import ComparePage from './pages/Compare.jsx'
@@ -10,7 +10,6 @@ import HomePage from './pages/home.jsx'
 import MapPage from './pages/Map.jsx'
 import RecommendPage from './pages/Recommend.jsx'
 import ReviewsPage from './pages/Reviews.jsx'
-import ToolsPage from './pages/Tools.jsx'
 import './App.css'
 
 function App() {
@@ -24,10 +23,9 @@ function App() {
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/recommend" element={<RecommendPage />} />
           <Route path="/map" element={<MapPage />} />
-          <Route path="/tools" element={<ToolsPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/assistant" element={<AssistantPage />} />
-          <Route path="/about" element={<AboutContactPage />} />
+          <Route path="/about" element={<AboutPage />} />
         </Routes>
       </main>
       <Footer />
