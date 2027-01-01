@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { BatteryCharging, Gauge, Timer, Users } from "lucide-react";
 import { GlassCard, btnGhost } from "./Primitives";
 
-export default function VehicleCard({ vehicle, selected, onToggle, actionLabel = "Compare" }) {
+export default function VehicleCard({ vehicle }) {
   return (
     <GlassCard hover className="flex h-full flex-col overflow-hidden p-0">
       <div
@@ -36,23 +36,9 @@ export default function VehicleCard({ vehicle, selected, onToggle, actionLabel =
             <p className="text-xs text-muted-foreground">From</p>
             <p className="text-lg font-extrabold text-foreground">${vehicle.price.toLocaleString()}</p>
           </div>
-          {onToggle ? (
-            <button
-              type="button"
-              onClick={() => onToggle(vehicle.id)}
-              className={
-                selected
-                  ? "inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-                  : btnGhost
-              }
-            >
-              {selected ? "Selected" : actionLabel}
-            </button>
-          ) : (
-            <Link to="/compare" className={btnGhost}>
-              Compare
-            </Link>
-          )}
+          <Link to="/compare" className={btnGhost}>
+            Compare
+          </Link>
         </div>
       </div>
     </GlassCard>

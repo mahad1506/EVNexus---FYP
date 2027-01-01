@@ -1,8 +1,7 @@
-import { useState } from "react";
-
 import { motion } from "framer-motion";
 import { Building2, Leaf, Mail, MapPin, Phone, Target, Users } from "lucide-react";
-import { toast } from "sonner";
+import { PlaceholderTag } from "@/components/Placeholder.jsx";
+import { placeholderSubmit } from "@/lib/placeholder";
 import {
   GlassCard,
   Reveal,
@@ -36,26 +35,6 @@ const values = [
 ];
 
 function AboutContactPage() {
-  const [form, setForm] = useState({ name: "", email: "", topic: "General", message: "" });
-  const [sent, setSent] = useState(false);
-
-  const submit = (e) => {
-    e.preventDefault();
-    const name = form.name.trim();
-    const email = form.email.trim();
-    const message = form.message.trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-
-    if (!name || name.length > 100) return toast.error("Please enter your name (max 100 characters).");
-    if (!emailOk || email.length > 255) return toast.error("Please enter a valid email address.");
-    if (message.length < 10 || message.length > 1000)
-      return toast.error("Your message must be between 10 and 1000 characters.");
-
-    setSent(true);
-    setForm({ name: "", email: "", topic: "General", message: "" });
-    toast.success("Message received — our team replies within one business day.");
-  };
-
   return (
     <>
       <Section className="pb-8">
@@ -91,6 +70,9 @@ function AboutContactPage() {
       </Section>
 
       <Section id="contact" className="pt-4">
+        <div className="mb-4 flex justify-center">
+          <PlaceholderTag>Prototype: contact form not connected</PlaceholderTag>
+        </div>
         <SectionHeading
           eyebrow="Contact us"
           title="Talk to a real EV advisor"
@@ -112,7 +94,7 @@ function AboutContactPage() {
           </motion.div>
 
           <motion.form
-            onSubmit={submit}
+            onSubmit={placeholderSubmit("The contact form")}
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -124,8 +106,6 @@ function AboutContactPage() {
                 <input
                   className={inputClass}
                   maxLength={100}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your full name"
                 />
               </Field>
@@ -134,19 +114,13 @@ function AboutContactPage() {
                   className={inputClass}
                   type="email"
                   maxLength={255}
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@example.com"
                 />
               </Field>
             </div>
             <div className="mt-4">
               <Field label="Topic">
-                <select
-                  className={inputClass}
-                  value={form.topic}
-                  onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                >
+                <select className={inputClass} defaultValue="General">
                   {["General", "Vehicle advice", "Import & customs", "Financing", "Partnership"].map((t) => (
                     <option key={t} value={t}>
                       {t}
@@ -156,12 +130,10 @@ function AboutContactPage() {
               </Field>
             </div>
             <div className="mt-4">
-              <Field label="Message" hint={`${form.message.length}/1000 characters`}>
+              <Field label="Message">
                 <textarea
                   className={`${inputClass} min-h-32 resize-y`}
                   maxLength={1000}
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
                   placeholder="Tell us what you're trying to work out..."
                 />
               </Field>
@@ -169,11 +141,6 @@ function AboutContactPage() {
             <button type="submit" className={`${btnPrimary} mt-5 w-full`}>
               Send message
             </button>
-            {sent ? (
-              <p className="mt-3 text-center text-sm font-semibold text-secondary-foreground">
-                Thanks — we'll reply within one business day.
-              </p>
-            ) : null}
           </motion.form>
         </div>
       </Section>
