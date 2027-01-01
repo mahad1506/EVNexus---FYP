@@ -8,6 +8,7 @@ import CataloguePage from './pages/Catalouge.jsx'
 import ComparePage from './pages/Compare.jsx'
 import HomePage from './pages/home.jsx'
 import MapPage from './pages/Map.jsx'
+import RecommendPage from './pages/Recommend.jsx'
 import ReviewsPage from './pages/Reviews.jsx'
 import ToolsPage from './pages/Tools.jsx'
 import './App.css'
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/catalogue" element={<CataloguePage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/recommend" element={<RecommendPage />} />
           <Route path="/map" element={<MapPage />} />
           <Route path="/tools" element={<ToolsPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />

@@ -22,6 +22,7 @@ export default function Footer() {
           items={[
             { to: "/catalogue", label: "Vehicle catalogue" },
             { to: "/compare", label: "Comparison engine" },
+            { to: "/recommend", label: "AI recommendations" },
             { to: "/map", label: "Charging map" },
           ]}
         />

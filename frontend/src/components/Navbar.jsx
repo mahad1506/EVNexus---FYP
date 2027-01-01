@@ -8,6 +8,7 @@ const links = [
   { to: "/", label: "Home" },
   { to: "/catalogue", label: "Vehicles" },
   { to: "/compare", label: "Compare" },
+  { to: "/recommend", label: "Recommend" },
   { to: "/map", label: "Charging & Dealers" },
   { to: "/tools", label: "Finance Tools" },
   { to: "/reviews", label: "Reviews" },
@@ -29,7 +30,7 @@ export default function Navbar() {
             <span className="truncate text-lg font-extrabold tracking-tight text-foreground">EVNexus</span>
           </Link>
 
-          <div className="ml-auto hidden items-center gap-1 lg:flex">
+          <div className="ml-auto hidden items-center gap-1 xl:flex">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -45,13 +46,13 @@ export default function Navbar() {
             </span>
           </div>
 
-          <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <div className="ml-auto flex items-center gap-2 xl:hidden">
             <ThemeToggle />
             <button
               type="button"
               aria-label="Toggle navigation"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-card/70 lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-card/70 xl:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -66,7 +67,7 @@ export default function Navbar() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden lg:hidden"
+              className="overflow-hidden xl:hidden"
             >
               <div className="grid gap-1 px-5 pb-4 sm:px-8">
                 {links.map((l) => (
